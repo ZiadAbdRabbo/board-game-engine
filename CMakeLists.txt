@@ -9,6 +9,8 @@ add_executable(board_game_engine
     Files/main.cpp
     Files/Numerical_Board.cpp
     Files/Numerical.Board.h
+    Files/Numerical_UI.cpp
+    Files/Numerical_UI.h
     Files/XO-Windows.cpp
     Files/XO_Game.cpp
     Files/XO_Game.h
