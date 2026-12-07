@@ -3,15 +3,13 @@
 #include <memory>
 #include "BoardGame_Framework.h"
 #include "MemoryBoard.h"
+#include "MemoryUI.h"
 using namespace std;
 using namespace bgf;
 
-class MemoryUI : public ConsoleUI<char>
-{
-public:
-    MemoryUI() : ConsoleUI<char>(3) {}
+    MemoryUI::MemoryUI() : ConsoleUI<char>(3) {}
 
-    array<shared_ptr<Player<char>>, 2> setup_players() override
+    array<shared_ptr<Player<char>>, 2> MemoryUI::setup_players()
     {
         display_message("=== Memory Tic-Tac-Toe ===");
         display_message("Marks are hidden (?) after they are placed. Remember them!\n");
@@ -33,7 +31,7 @@ public:
         return players;
     }
 
-    optional<Move<char>> get_human_move(const Player<char>& player) override
+    optional<Move<char>> MemoryUI::get_human_move(const Player<char>& player)
     {
         cout << player.get_name() << " (" << player.get_symbol()
              << ") - enter row and column (0-2), e.g. 1 2: ";
@@ -48,20 +46,5 @@ public:
         }
         return Move<char>(r, c, player.get_symbol());
     }
-};
 
-int main()
-{
-    auto ui = make_shared<MemoryUI>();
-    auto board = make_shared<MemoryBoard>();
 
-    auto players = ui->setup_players();
-
-    GameEngine<char> engine(board, players, ui);
-    engine.run();
-
-    
-    ui->display_message("The real board was:");
-    ui->display_board_matrix(board->get_board_matrix());
-    return 0;
-}
