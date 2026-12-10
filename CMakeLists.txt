@@ -6,13 +6,24 @@ set(CMAKE_CXX_STANDARD 17)
 include_directories(Files)
 
 add_executable(board_game_engine
-    Files/main.cpp
-    Files/Numerical_Board.cpp
-    Files/Numerical.Board.h
-    Files/Numerical_UI.cpp
-    Files/Numerical_UI.h
-    Files/XO-Windows.cpp
-    Files/XO_Game.cpp
-    Files/XO_Game.h
-    Files/BoardGame_Framework.h
+        Menu.cpp
+        Numerical_Tic-Tac_Toe/Numerical_Board.cpp
+        Numerical_Tic-Tac_Toe/Numerical.Board.h
+        Numerical_Tic-Tac_Toe/Numerical_UI.cpp
+        Numerical_Tic-Tac_Toe/Numerical_UI.h
+        Numerical_Tic-Tac_Toe/XO_Game.cpp
+        Numerical_Tic-Tac_Toe/XO_Game.h
+        Numerical_Tic-Tac_Toe/BoardGame_Framework.h
+        MemoryBoard/BoardGame_Framework.h
+        MemoryBoard/MemoryBoard.cpp
+        MemoryBoard/MemoryBoard.h
+        MemoryBoard/MemoryUI.cpp
+        MemoryBoard/MemoryUI.h
 )
+target_include_directories(board_game_engine PRIVATE
+        Files
+        MemoryBoard
+        Numerical_Tic-Tac_Toe
+)
+
+
