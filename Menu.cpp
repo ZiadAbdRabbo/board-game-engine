@@ -6,6 +6,7 @@
 #include "MemoryUI.h"
 #include "SUS_Board.h"
 #include "SUS_UI.h"
+#include "Game7/Tic_Tac_Toe_4X4.h"
 #include "FourInRow_Board.h"
 #include "FourInARow_UI.h"
 
@@ -39,11 +40,17 @@ void play_sus() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_tic_tac_toe_4x4() {
+    auto board = std::make_shared<TicTacToe_4x4>();
+    auto ui = std::make_shared<TicTacToe_4x4_UI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void play_four_in_a_row() {
     auto ui = make_shared<FourInARowConsoleUI>();
     auto board = make_shared<FourInARow_Board>();
     auto players = ui->setup_players();
-
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
@@ -55,6 +62,7 @@ int main() {
             << "  1. Numerical Tic-Tac-Toe \n"
         << "  2. Memory Tic-Tac-Toe \n"
             << "  3. SUS \n"
+        <<"7. Tic_Tac_Toe_4X4 \n"
             << "  4. Four in a Row\n"
             << "0. Exit\n"
             << "Choose a game: ";
@@ -78,6 +86,8 @@ int main() {
             case 3:
                 play_sus();
                 break;
+            case 7:
+                play_tic_tac_toe_4x4();
             case 4:
                 play_four_in_a_row();
                 break;
