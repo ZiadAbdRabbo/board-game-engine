@@ -6,6 +6,7 @@
 #include "MemoryUI.h"
 #include "SUS_Board.h"
 #include "SUS_UI.h"
+#include "Game7/Tic_Tac_Toe_4X4.h"
 
 using namespace std;
 void play_numerical() {
@@ -37,6 +38,13 @@ void play_sus() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_tic_tac_toe_4x4() {
+    auto board = std::make_shared<TicTacToe_4x4>();
+    auto ui = std::make_shared<TicTacToe_4x4_UI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         cout << "\n==============================\n"
@@ -45,7 +53,7 @@ int main() {
             << "  1. Numerical Tic-Tac-Toe \n"
         << "  2. Memory Tic-Tac-Toe \n"
             << "  3. SUS \n"
-
+        <<"7. Tic_Tac_Toe_4X4 \n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -68,6 +76,8 @@ int main() {
             case 3:
                 play_sus();
                 break;
+            case 7:
+                play_tic_tac_toe_4x4();
             default:
                 cout << "Invalid choice. Try again.\n";
                 break;

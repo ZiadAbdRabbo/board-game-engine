@@ -22,6 +22,8 @@ add_executable(board_game_engine
         SUSBoard/SUS_Board.cpp
         SUSBoard/SUS_UI.h
         SUSBoard/SUS_UI.cpp
+        Game7/Tic_Tac_Toe_4x4.cpp
+        Game7/Tic_Tac_Toe_4X4.h
 )
 target_include_directories(board_game_engine PRIVATE
         Files
@@ -29,5 +31,4 @@ target_include_directories(board_game_engine PRIVATE
         Numerical_Tic-Tac_Toe
         SUSBoard
 )
-
 
