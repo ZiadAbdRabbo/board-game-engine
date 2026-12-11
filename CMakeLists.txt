@@ -13,17 +13,21 @@ add_executable(board_game_engine
         Numerical_Tic-Tac_Toe/Numerical_UI.h
         Numerical_Tic-Tac_Toe/XO_Game.cpp
         Numerical_Tic-Tac_Toe/XO_Game.h
-        Numerical_Tic-Tac_Toe/BoardGame_Framework.h
-        MemoryBoard/BoardGame_Framework.h
         MemoryBoard/MemoryBoard.cpp
         MemoryBoard/MemoryBoard.h
         MemoryBoard/MemoryUI.cpp
         MemoryBoard/MemoryUI.h
+        SUSBoard/BoardGame_Framework.h
+        SUSBoard/SUS_Board.h
+        SUSBoard/SUS_Board.cpp
+        SUSBoard/SUS_UI.h
+        SUSBoard/SUS_UI.cpp
 )
 target_include_directories(board_game_engine PRIVATE
         Files
         MemoryBoard
         Numerical_Tic-Tac_Toe
+        SUSBoard
 )
 
 

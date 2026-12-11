@@ -1,7 +1,7 @@
 #ifndef MEMORY_UI_H
 #define MEMORY_UI_H
 
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 
 class MemoryUI : public bgf::ConsoleUI<char>
 {
