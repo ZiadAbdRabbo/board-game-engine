@@ -28,7 +28,9 @@ add_executable(board_game_engine
         FourInARow_Board/FourInARow_Board.cpp
         FourInARow_Board/FourInARow_UI.h
         FourInARow_Board/FourInRow_UI.cpp
-        
+        Game8/PyramidBoard.cpp
+        Game8/PyramidBoard.h
+
 )
 target_include_directories(board_game_engine PRIVATE
         Files

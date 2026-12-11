@@ -71,6 +71,7 @@ bool TicTacToe_4x4::is_draw(const bgf::Player<char>& player) const {
     if (x_moves.empty() && o_moves.empty()) {
         return true;
     }
+    return false;
 }
 
 
@@ -133,6 +134,7 @@ int TicTacToe_4x4_Minimax::minimax(bgf::Board<char>& sim_board,int depth,bool is
         return depth - 10;
     if (sim_board.is_draw(self_probe))
         return 0;
+    if (depth >= 5 ){ return 0;}
     if (is_maximizing) {
         int best_score = std::numeric_limits<int>::min();
         for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
