@@ -22,12 +22,18 @@ add_executable(board_game_engine
         SUSBoard/SUS_Board.cpp
         SUSBoard/SUS_UI.h
         SUSBoard/SUS_UI.cpp
+        FourInARow_Board/FourInRow_Board.h
+        FourInARow_Board/FourInARow_Board.cpp
+        FourInARow_Board/FourInARow_UI.h
+        FourInARow_Board/FourInRow_UI.cpp
+        
 )
 target_include_directories(board_game_engine PRIVATE
         Files
         MemoryBoard
         Numerical_Tic-Tac_Toe
         SUSBoard
+        FourInARow_Board
 )
 
 
