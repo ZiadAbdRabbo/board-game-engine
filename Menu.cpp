@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "MemoryBoard.h"
 #include <iostream>
+#include "Game11/InfinityXO.h"
 #include "Numerical.Board.h"
 #include "Numerical_UI.h"
 #include "MemoryUI.h"
@@ -57,25 +58,36 @@ void play_four_in_a_row() {
     game.run();
 }
 void Play_PyramidGame() {
-    auto ui = make_shared<PyramidUI>();
+    auto ui = make_shared<InfinityUI>();
     auto board = make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_infinity() {
+    auto ui = make_shared<PyramidUI>();
+    auto board = make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "  1. Numerical Tic-Tac-Toe \n"
-        << "  2. Memory Tic-Tac-Toe \n"
             << "  3. SUS \n"
         << "  4. Four in a Row\n"
 
         <<"7. Tic_Tac_Toe_4X4 \n"
         "8. PyramidBoard \n"
+        << "  9. Numerical Tic-Tac-Toe \n"
+        <<"11 .Infinity Tic-Tac-Toe  \n"
+        << "  13. Memory Tic-Tac-Toe \n"
+
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -104,9 +116,12 @@ int main() {
 
             case 7:
                 play_tic_tac_toe_4x4();
-            default:
             case 8:
                 Play_PyramidGame();
+                break;
+            case 11:
+                play_infinity();
+                default:
                 cout << "Invalid choice. Try again.\n";
                 break;
         }

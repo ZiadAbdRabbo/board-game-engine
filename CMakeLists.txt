@@ -4,9 +4,9 @@ project(board_game_engine)
 set(CMAKE_CXX_STANDARD 17)
 
 include_directories(Files)
-
 add_executable(board_game_engine
         Menu.cpp
+        Menu.h
         Numerical_Tic-Tac_Toe/Numerical_Board.cpp
         Numerical_Tic-Tac_Toe/Numerical.Board.h
         Numerical_Tic-Tac_Toe/Numerical_UI.cpp
@@ -30,15 +30,18 @@ add_executable(board_game_engine
         FourInARow_Board/FourInRow_UI.cpp
         Game8/PyramidBoard.cpp
         Game8/PyramidBoard.h
+        Game11/InfinityXO.cpp
+        Game11/InfinityXO.h
 
 )
 target_include_directories(board_game_engine PRIVATE
-        Files
         MemoryBoard
         Numerical_Tic-Tac_Toe
         SUSBoard
         FourInARow_Board
         Game7
+        Game8
+        Game11
    
 )
 

@@ -7,7 +7,8 @@
 #include <utility>
 #include <memory>
 #include <optional>
-TicTacToe_4x4::TicTacToe_4x4():bgf::Board<char>(4, 4, '0') {
+using namespace std;
+TicTacToe_4x4::TicTacToe_4x4():bgf::Board<char>(4, 4, ' ') {
     board[0][0]='O';
     board[0][1]='X';
     board[0][2]='O';
@@ -29,10 +30,10 @@ bool TicTacToe_4x4::update_board(const bgf::Move<char>& move) {
     if (!in_bounds(initial_x, initial_y) || !in_bounds(x, y)) {
         return false;
     }
-    if (symbol != 'X'&&symbol != 'O') {
+    if (symbol != 'X'&&symbol != ' ') {
         return false;
     }
-    if (get_cell(x, y) != '0') {
+    if (get_cell(x, y) != ' ') {
         return false;
     }
     if (get_cell(initial_x, initial_y) != symbol) {
@@ -42,7 +43,7 @@ bool TicTacToe_4x4::update_board(const bgf::Move<char>& move) {
         return false;
     }
     board[x][y] = symbol;
-    board[initial_x][initial_y] = '0';
+    board[initial_x][initial_y] = ' ';
     n_moves++;
     return true;
 }
@@ -65,34 +66,25 @@ bool TicTacToe_4x4::is_win(const bgf::Player<char>& player) const {
     }
     return false;
 }
-bool TicTacToe_4x4::is_draw(const bgf::Player<char>& player) const {
-    std::vector<bgf::Move<char>> x_moves = get_valid_moves('X');
-    std::vector<bgf::Move<char>> o_moves = get_valid_moves('O');
-    if (x_moves.empty() && o_moves.empty()) {
-        return true;
-    }
-    return false;
+bool TicTacToe_4x4::is_draw(const bgf::Player<char>& player) const {return false;}
+unique_ptr<bgf::Board<char>> TicTacToe_4x4::clone() const {
+    return make_unique<TicTacToe_4x4>(*this);
 }
-
-
-std::unique_ptr<bgf::Board<char>> TicTacToe_4x4::clone() const {
-    return std::make_unique<TicTacToe_4x4>(*this);
-}
-std::vector<bgf::Move<char>> TicTacToe_4x4::get_valid_moves(char symbol) const {
-    std::vector<bgf::Move<char>> moves;
+vector<bgf::Move<char>> TicTacToe_4x4::get_valid_moves(char symbol) const {
+    vector<bgf::Move<char>> moves;
     if (symbol!= 'X' && symbol != 'O') {
         return moves;
     }
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
             if (board[i][j] == symbol) {
-                if (i > 0 && board[i - 1][j] == '0') {
+                if (i > 0 && board[i - 1][j] == ' ') {
                     moves.emplace_back(i - 1, j, symbol, i, j);}
-                if (i < 3 && board[i + 1][j] == '0') {
+                if (i < 3 && board[i + 1][j] == ' ') {
                     moves.emplace_back(i + 1, j, symbol, i, j);}
-                if (j > 0 && board[i][j - 1] == '0') {
+                if (j > 0 && board[i][j - 1] == ' ') {
                     moves.emplace_back(i, j - 1, symbol, i, j);}
-                if (j < 3 && board[i][j + 1] == '0') {
+                if (j < 3 && board[i][j + 1] == ' ') {
                     moves.emplace_back(i, j + 1, symbol, i, j);}
             }
         }
@@ -112,15 +104,15 @@ bool TicTacToe_4x4::undo_move(const bgf::Move<char>& move) {
     if (!in_bounds(x, y) || !in_bounds(initial_x, initial_y)) {
         return false;
     }
-    if (board[x][y] != symbol || board[initial_x][initial_y] != '0') {
+    if (board[x][y] != symbol || board[initial_x][initial_y] != ' ') {
         return false;
     }
     board[initial_x][initial_y] = symbol;
-    board[x][y] = '0';
+    board[x][y] = ' ';
     n_moves--;
     return true;
 }
-TicTacToe_4x4_Minimax::TicTacToe_4x4_Minimax(std::string name, char symbol):bgf::Player<char>(std::move(name),symbol,bgf::PlayerType::AI)
+TicTacToe_4x4_Minimax::TicTacToe_4x4_Minimax(string name, char symbol):bgf::Player<char>(std::move(name),symbol,bgf::PlayerType::AI)
 {}
 char TicTacToe_4x4_Minimax::get_opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
@@ -136,38 +128,38 @@ int TicTacToe_4x4_Minimax::minimax(bgf::Board<char>& sim_board,int depth,bool is
         return 0;
     if (depth >= 5 ){ return 0;}
     if (is_maximizing) {
-        int best_score = std::numeric_limits<int>::min();
+        int best_score = numeric_limits<int>::min();
         for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
             sim_board.update_board(move);
-            best_score = std::max(best_score,minimax(sim_board, depth + 1, false));
+            best_score = max(best_score,minimax(sim_board, depth + 1, false));
             sim_board.undo_move(move);
         }
         return best_score;
     }
     else {
-        int best_score = std::numeric_limits<int>::max();
+        int best_score = numeric_limits<int>::max();
         for (const auto& move :sim_board.get_valid_moves(get_opponent_symbol())) {
             sim_board.update_board(move);{}
-            best_score = std::min(best_score,minimax(sim_board, depth + 1, true));
+            best_score = min(best_score,minimax(sim_board, depth + 1, true));
             sim_board.undo_move(move);
         }
         return best_score;
     }
 }
-std::optional<bgf::Move<char>>
+optional<bgf::Move<char>>
 TicTacToe_4x4_Minimax::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board)
-        return std::nullopt;
-    std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
+        return nullopt;
+    unique_ptr<bgf::Board<char>> sim_board = board->clone();
     if (!sim_board)
-        return std::nullopt;
-    std::vector<bgf::Move<char>> candidates =
+        return nullopt;
+   vector<bgf::Move<char>> candidates =
         sim_board->get_valid_moves(this->symbol);
     if (candidates.empty())
-        return std::nullopt;
-     int best_score = std::numeric_limits<int>::min();
-    std::optional<bgf::Move<char>> best_move = std::nullopt;
+        return nullopt;
+     int best_score = numeric_limits<int>::min();
+    optional<bgf::Move<char>> best_move = nullopt;
     for (const auto& move : candidates) {
         sim_board->update_board(move);
         int score = minimax(*sim_board, 0, false);
@@ -180,19 +172,18 @@ TicTacToe_4x4_Minimax::choose_move() {
     return best_move;
 }
 TicTacToe_4x4_UI::TicTacToe_4x4_UI(): bgf::ConsoleUI<char>(3) {}
-std::array<std::shared_ptr<bgf::Player<char>>, 2>
-TicTacToe_4x4_UI::setup_players() {
-    auto create_player = [this](const std::string& label,char symbol)-> std::shared_ptr<bgf::Player<char>> {
-        std::string name = prompt_player_name(label);
+array<shared_ptr<bgf::Player<char>>, 2>TicTacToe_4x4_UI::setup_players() {
+    auto create_player = [this](const string& label,char symbol)->shared_ptr<bgf::Player<char>> {
+        string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
         switch (type) {
             case bgf::PlayerType::RANDOM:
-                return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+                return make_shared<bgf::RandomPlayer<char>>(name, symbol);
             case bgf::PlayerType::AI:
-                return std::make_shared<TicTacToe_4x4_Minimax>(name, symbol);
+                return make_shared<TicTacToe_4x4_Minimax>(name, symbol);
             case bgf::PlayerType::HUMAN:
             default:
-                return std::make_shared<bgf::Player<char>>(name,symbol,bgf::PlayerType::HUMAN);
+                return make_shared<bgf::Player<char>>(name,symbol,bgf::PlayerType::HUMAN);
         }
     };
     return {
@@ -200,20 +191,19 @@ TicTacToe_4x4_UI::setup_players() {
         create_player("Player X", 'X')
     };
 }
-std::optional<bgf::Move<char>>
-TicTacToe_4x4_UI::get_human_move(const bgf::Player<char>& player) {
+optional<bgf::Move<char>>TicTacToe_4x4_UI::get_human_move(const bgf::Player<char>& player) {
     int initial_x, initial_y;
     int x, y;
-    std::cout << "\n" << player.get_name()<< " (" << player.get_symbol() << ")\n";
-    std::cout << "Enter the initial row and column (0 to 3): ";
-    while (!(std::cin >> initial_x >> initial_y) ||initial_x < 0 || initial_x > 3||initial_y < 0 || initial_y > 3) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-        std::cout << "Invalid position. Enter two numbers from 0 to 3: ";}
-    std::cout << "Enter the destination row and column (0 to 3): ";
-    while (!(std::cin >> x >> y) ||x < 0 || x > 3&&y < 0 || y > 3) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-        std::cout << "Invalid position. Enter two numbers from 0 to 3: ";}
+    cout << "\n" << player.get_name()<< " (" << player.get_symbol() << ")\n";
+    cout << "Enter the initial row and column (0 to 3): ";
+    while (!(cin >> initial_x >> initial_y) ||initial_x < 0 || initial_x > 3||initial_y < 0 || initial_y > 3) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');
+        cout << "Invalid position. Enter two numbers from 0 to 3: ";}
+    cout << "Enter the destination row and column (0 to 3): ";
+    while (!(cin >> x >> y) ||x < 0 || x > 3&&y < 0 || y > 3) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');
+        cout << "Invalid position. Enter two numbers from 0 to 3: ";}
     return bgf::Move<char>(x, y,player.get_symbol(),initial_x,initial_y);
 }
