@@ -201,7 +201,7 @@ optional<bgf::Move<char>>TicTacToe_4x4_UI::get_human_move(const bgf::Player<char
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
         cout << "Invalid position. Enter two numbers from 0 to 3: ";}
     cout << "Enter the destination row and column (0 to 3): ";
-    while (!(cin >> x >> y) ||x < 0 || x > 3&&y < 0 || y > 3) {
+    while (!(cin >> x >> y) ||x < 0 || x > 3||y < 0 || y > 3) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
         cout << "Invalid position. Enter two numbers from 0 to 3: ";}

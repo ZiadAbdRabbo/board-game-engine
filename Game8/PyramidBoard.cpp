@@ -8,7 +8,7 @@ using namespace std;
 PyramidBoard::PyramidBoard(): bgf::Board<char>(3, 5, ' ') {
 for (int i=0;i < 3; i++) {
     for (int j =0;j< 5; j++) {
-        if ((i == 0&&j== 2) ||(i == 1 &&j>= 1 && j<= 3)||(i == 2 &&j>= 1 && j<= 4)) {
+        if ((i == 0&&j== 2) ||(i == 1 &&j>= 1 && j<= 3)||(i == 2 &&j>= 0 && j<= 4)) {
             board[i][j] = '0';
         }
         else {
@@ -28,7 +28,7 @@ bool PyramidBoard::is_valid_cell(int x, int y) const {
             return true;
         }
 
-    return true;
+    return false;
 }
 
 bool PyramidBoard::update_board(const bgf::Move<char>& move) {
