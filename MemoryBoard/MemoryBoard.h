@@ -2,7 +2,7 @@
 #define MEMORYBOARD_H
 
 #include <vector>
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 
 class MemoryBoard : public bgf::Board<char>
 {

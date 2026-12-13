@@ -1,7 +1,7 @@
 #ifndef NUMERICAL_BOARD_H
 #define NUMERICAL_BOARD_H
 
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 #include <vector>
 
 class Numerical_Board : public bgf::Board<int> {

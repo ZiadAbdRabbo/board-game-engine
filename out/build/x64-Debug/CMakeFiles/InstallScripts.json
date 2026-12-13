@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Projects/board-game-engine/out/build/x64-Debug/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

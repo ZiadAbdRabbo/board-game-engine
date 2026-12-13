@@ -1,0 +1,16 @@
+# ninja log v7
+39	1012	8187013018718337	CMakeFiles/board_game_engine.dir/MemoryBoard/MemoryBoard.cpp.obj	2879ddc61b9c5ab
+48	1050	8187013018812704	CMakeFiles/board_game_engine.dir/MemoryBoard/MemoryUI.cpp.obj	68690566fc661ece
+22	941	8187013018541031	CMakeFiles/board_game_engine.dir/Numerical_Tic-Tac_Toe/Numerical_Board.cpp.obj	3c29bdee9d00db3c
+57	1027	8187013018900091	CMakeFiles/board_game_engine.dir/SUSBoard/SUS_Board.cpp.obj	a596f4d3fa0e8147
+34	1064	8187013018662377	CMakeFiles/board_game_engine.dir/Numerical_Tic-Tac_Toe/XO_Game.cpp.obj	5cf054964e0a08b4
+65	986	8187013018969862	CMakeFiles/board_game_engine.dir/SUSBoard/SUS_UI.cpp.obj	d60c1ee984667492
+28	994	8187013018598597	CMakeFiles/board_game_engine.dir/Numerical_Tic-Tac_Toe/Numerical_UI.cpp.obj	5b2779a835d45942
+4	23	8187013018016079	clean	4657a475079c8ec1
+36	685	8187015406118249	CMakeFiles/board_game_engine.dir/FourInARow_Board/FourInARow_Board.cpp.obj	cf8d922b5d910dea
+44	719	8187015406192600	CMakeFiles/board_game_engine.dir/FourInARow_Board/FourInRow_UI.cpp.obj	98f14a4a44c5eea4
+25	732	8187023594084206	CMakeFiles/board_game_engine.dir/Menu.cpp.obj	611924689373f3a7
+54	471	8187030060828055	board_game_engine.exe	9f40fa535d5e0471
+34	724	8187022967798720	CMakeFiles/board_game_engine.dir/Game7/Tic_Tac_Toe_4x4.cpp.obj	c71712ea621f137
+21	358	8187030476428613	build.ninja	95cd44bf6b11475d
+21	358	8187030476335776	C:/Projects/board-game-engine/out/build/x64-Debug/cmake_install.cmake	95cd44bf6b11475d
