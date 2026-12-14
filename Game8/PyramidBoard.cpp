@@ -5,14 +5,14 @@
 #include <utility>
 using namespace std;
 
-PyramidBoard::PyramidBoard(): bgf::Board<char>(3, 5, ' ') {
+PyramidBoard::PyramidBoard(): bgf::Board<char>(3, 5, '-') {
 for (int i=0;i < 3; i++) {
     for (int j =0;j< 5; j++) {
         if ((i == 0&&j== 2) ||(i == 1 &&j>= 1 && j<= 3)||(i == 2 &&j>= 0 && j<= 4)) {
-            board[i][j] = '0';
+            board[i][j] = '_';
         }
         else {
-            board[i][j] = '-';
+            board[i][j] = ' ';
         }
     }
 }}
@@ -27,6 +27,9 @@ bool PyramidBoard::is_valid_cell(int x, int y) const {
     if (x == 1&& (y >= 1 && y <= 3)) {
             return true;
         }
+    if (x==2 && y>=0 && y<=4) {
+        return true;
+    }
 
     return false;
 }
@@ -42,7 +45,7 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move) {
     if (symbol != 'X' && symbol != 'O') {
         return false;
     }
-    if (board[x][y] != '0') {
+    if (board[x][y] != '_') {
         return false;
     }
     board[x][y] = symbol;
@@ -59,7 +62,7 @@ bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
     if (board[x][y] != symbol) {
         return false;
     }
-    board[x][y] = '0';
+    board[x][y] = '_';
     n_moves--;
 
     return true;
@@ -107,7 +110,7 @@ PyramidBoard::get_valid_moves(char symbol) const {
     }
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 5; j++) {
-            if (is_valid_cell(i, j) &&board[i][j] == '0') {
+            if (is_valid_cell(i, j) &&board[i][j] == '_') {
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -205,7 +208,6 @@ optional<bgf::Move<char>>
 PyramidUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     cout << "\n"<< player.get_name()<< " (" << player.get_symbol() << ")\n";
-    cout << "Enter row and column:\n";
     while (true) {
      cout << "Row (0 to 2): ";
         if (!(cin >> x)) {
@@ -221,7 +223,7 @@ PyramidUI::get_human_move(const bgf::Player<char>& player) {
             cout << "Invalid input. Try again.\n";
             continue;
         }
-        bool valid =(x == 0 && y == 2)|| (x == 1 && y >= 1 && y <= 3) ||(x == 2 && y >= 0 && y <= 4);
+        bool valid =(x == 0 && y == 2)|| (x == 1 || y >= 1 && y <= 3) ||(x == 2 || y >= 0 && y <= 4);
         if (valid) {
             break;
         }
