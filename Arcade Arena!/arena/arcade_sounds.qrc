@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="/sounds">
+    <file alias="select.wav">sounds/select.wav</file>
+    <file alias="move.wav">sounds/move.wav</file>
+    <file alias="win.wav">sounds/win.wav</file>
+    <file alias="lose.wav">sounds/lose.wav</file>
+    <file alias="draw.wav">sounds/draw.wav</file>
+  </qresource>
+</RCC>
