@@ -1,49 +1,18 @@
 #pragma once
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
+#include "BaseUI.h"
 #include <algorithm>
 #include <cctype>
 #include <fstream>
 #include <unordered_set>
+#include <random>
+#include <optional>
+#include <vector>
+#include <memory>
+#include <string>
+
 
 using namespace bgf;
-
-class BaseUI : public ConsoleUI<char> {
-protected:
-    virtual std::shared_ptr<Player<char>> make_ai(const std::string& name, char symbol) = 0;
-
-    static bool read_int(int& value) {
-        if (std::cin >> value) return true;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        return false;
-    }
-
-public:
-    BaseUI(int width = 3) : ConsoleUI<char>(width) {}
-
-    std::array<std::shared_ptr<Player<char>>, 2> setup_players() override {
-        std::array<std::shared_ptr<Player<char>>, 2> players;
-        const char symbols[2] = { 'X', 'O' };
-
-        for (int i = 0; i < 2; ++i) {
-            std::string label = "Player " + std::to_string(i + 1) + " (" + symbols[i] + ")";
-            std::string name = prompt_player_name(label);
-            PlayerType type = prompt_player_type(name);
-
-            if (type == PlayerType::HUMAN)
-                players[i] = std::make_shared<Player<char>>(name, symbols[i], PlayerType::HUMAN);
-            else if (type == PlayerType::RANDOM)
-                players[i] = std::make_shared<RandomPlayer<char>>(name, symbols[i]);
-            else
-                players[i] = make_ai(name, symbols[i]);
-        }
-        return players;
-    }
-};
-#include <algorithm>
-#include <cctype>
-#include <fstream>
-#include <unordered_set>
 
 using Dictionary = std::unordered_set<std::string>;
 
@@ -83,8 +52,8 @@ class WordBoard : public Board<char> {
 
     bool any_word_on_board() const {
         for (int i = 0; i < 3; ++i) {
-            if (is_word(i, 0, i, 1, i, 2)) return true; 
-            if (is_word(0, i, 1, i, 2, i)) return true; 
+            if (is_word(i, 0, i, 1, i, 2)) return true;
+            if (is_word(0, i, 1, i, 2, i)) return true;
         }
         return is_word(0, 0, 1, 1, 2, 2) || is_word(0, 2, 1, 1, 2, 0);
     }
@@ -97,7 +66,7 @@ public:
     bool update_board(const Move<char>& m) override {
         int x = m.get_x(), y = m.get_y();
         char s = (char)std::toupper((unsigned char)m.get_symbol());
-        if (word_formed || !in_bounds(x, y) || board[x][y] != ' ') return false;
+        if (word_formed  ||!in_bounds(x, y) || board[x][y] != ' ') return false;
         if (s < 'A' || s > 'Z') return false;
         board[x][y] = s;
         ++n_moves;
@@ -123,7 +92,6 @@ public:
     }
 };
 
-
 class WordSmartPlayer : public Player<char> {
     std::mt19937 rng{ std::random_device{}() };
 
@@ -144,18 +112,21 @@ public:
             auto c1 = b->clone();
             c1->update_board(m);
             auto* b1 = static_cast<WordBoard*>(c1.get());
-            if (b1->forms_word()) return m;               
+            if (b1->forms_word()) return m;
 
             bool opponent_can_win = false;
             for (const auto& r : b1->get_valid_moves(symbol)) {
                 auto c2 = b1->clone();
-                c2->update_board(r);
-                if (static_cast<WordBoard*>(c2.get())->forms_word()) { opponent_can_win = true; break; }
+c2->update_board(r);
+if (static_cast<WordBoard*>(c2.get())->forms_word()) {
+    opponent_can_win = true;
+    break;
+}
             }
-            if (!opponent_can_win) safe.push_back(m);
+if (!opponent_can_win) safe.push_back(m);
         }
-        if (!safe.empty()) return safe.front();
-        return moves.front();
+if (!safe.empty()) return safe.front();
+return moves.front();
     }
 };
 

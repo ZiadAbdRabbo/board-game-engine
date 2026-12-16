@@ -6,7 +6,7 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include"BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 class TicTacToe_4x4:public bgf::Board<char> {
 public:
     TicTacToe_4x4();

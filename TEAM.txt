@@ -1,24 +1,39 @@
-// File with team details and who did which part of the code
-SECTION:       S05
+Faculty of Computing and Artificial Intelligence
+Course: CS213 - Object Oriented Programming
+Assignment: Assignment 3 - Part 2 (Final)
+Semester: Fall 2026
+Instructor: Dr. Mohammad El-Ramly
+Section: S23 / S24
+Teaching Assistant: Esraa
+TEAM MEMBERS
+1. Ziad Abd Rabo Kamel
+ID: 20250250
+Email: 20250250@stud.fci-cu.edu.eg
+Role: Team Leader
+- Individual Games: #3 5x5 Tic-Tac-Toe, #4 Word Tic-Tac-Toe.
+- Group Work: Memory win and draw rules; Final Report preparation with Aisha.
+- Bonus: Smart AI for Games #3 and #4; Windows GUI.
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+2. Aisha Hany Kamal
+ID: 20250342
+Role: member
+- Individual Games: #5 Misère Tic-Tac-Toe, #6 Diamond Tic-Tac-Toe.
+- Group Work: Memory Board; Final Report preparation with Ziad.
+- Bonus: Smart AI for Games #5 and #6; Windows GUI.
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+3. Basmala Magdy Abd El-Moneim
+ID: 20250115
+Role:member
+- Individual Games: #1 SUS, #2 Four-in-a-row.
+- Group Work: Numerical win and draw rules; Main Menu with Ganna.
+- Bonus: Smart AI for Games #1 and #2; Windows GUI.
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+4. Ganna Saber
+ID: 20251093
+Role:member
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+- Individual Games: #7 4x4 Tic-Tac-Toe, #8 Pyramid Tic-Tac-Toe.
+- Group Work: Numerical Board; Infinity Tic-Tac-Toe; Main Menu with Basmala.
+- Bonus: Smart AI for Games #7 and #8; Windows GUI.
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
-
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+Shared Work: All four team members contributed to the group games and Windows GUI, tested the games, and reviewed each other's work.

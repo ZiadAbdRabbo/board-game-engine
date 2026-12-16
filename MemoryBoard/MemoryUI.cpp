@@ -1,7 +1,7 @@
 #include <iostream>
 #include <limits>
 #include <memory>
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 #include "MemoryBoard.h"
 #include "MemoryUI.h"
 using namespace std;

@@ -1,5 +1,5 @@
 #include "Tic_Tac_Toe_4X4.h"
-#include"BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -47,6 +47,7 @@ bool TicTacToe_4x4::update_board(const bgf::Move<char>& move) {
     n_moves++;
     return true;
 }
+
 bool TicTacToe_4x4::is_win(const bgf::Player<char>& player) const {
     char symbol = player.get_symbol();
     for (int i = 0;i < 4; i++) {
@@ -66,10 +67,12 @@ bool TicTacToe_4x4::is_win(const bgf::Player<char>& player) const {
     }
     return false;
 }
+
 bool TicTacToe_4x4::is_draw(const bgf::Player<char>& player) const {return false;}
 unique_ptr<bgf::Board<char>> TicTacToe_4x4::clone() const {
     return make_unique<TicTacToe_4x4>(*this);
 }
+
 vector<bgf::Move<char>> TicTacToe_4x4::get_valid_moves(char symbol) const {
     vector<bgf::Move<char>> moves;
     if (symbol!= 'X' && symbol != 'O') {
@@ -117,6 +120,7 @@ TicTacToe_4x4_Minimax::TicTacToe_4x4_Minimax(string name, char symbol):bgf::Play
 char TicTacToe_4x4_Minimax::get_opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
 }
+
 int TicTacToe_4x4_Minimax::minimax(bgf::Board<char>& sim_board,int depth,bool is_maximizing) const {
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent",get_opponent_symbol(),bgf::PlayerType::HUMAN);
@@ -146,8 +150,7 @@ int TicTacToe_4x4_Minimax::minimax(bgf::Board<char>& sim_board,int depth,bool is
         return best_score;
     }
 }
-optional<bgf::Move<char>>
-TicTacToe_4x4_Minimax::choose_move() {
+optional<bgf::Move<char>>TicTacToe_4x4_Minimax::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board)
         return nullopt;
@@ -171,6 +174,7 @@ TicTacToe_4x4_Minimax::choose_move() {
     }
     return best_move;
 }
+
 TicTacToe_4x4_UI::TicTacToe_4x4_UI(): bgf::ConsoleUI<char>(3) {}
 array<shared_ptr<bgf::Player<char>>, 2>TicTacToe_4x4_UI::setup_players() {
     auto create_player = [this](const string& label,char symbol)->shared_ptr<bgf::Player<char>> {
@@ -191,6 +195,7 @@ array<shared_ptr<bgf::Player<char>>, 2>TicTacToe_4x4_UI::setup_players() {
         create_player("Player X", 'X')
     };
 }
+
 optional<bgf::Move<char>>TicTacToe_4x4_UI::get_human_move(const bgf::Player<char>& player) {
     int initial_x, initial_y;
     int x, y;

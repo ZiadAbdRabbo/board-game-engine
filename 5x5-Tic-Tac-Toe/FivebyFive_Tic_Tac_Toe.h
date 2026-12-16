@@ -1,53 +1,22 @@
 #pragma once
 #include "BoardGame_Framework.h"
+#include "../Word Tic-tac-toe/BaseUI.h"
 #include <algorithm>
 #include <climits>
+#include <random>
+#include <optional>
+#include <vector>
+#include <memory>
+#include <string>
 
 using namespace bgf;
 
-
-class BaseUI : public ConsoleUI<char> {
-protected:
-    virtual std::shared_ptr<Player<char>> make_ai(const std::string& name, char symbol) = 0;
-
-    static bool read_int(int& value) {
-        if (std::cin >> value) return true;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        return false;
-    }
-
-public:
-    BaseUI(int width = 3) : ConsoleUI<char>(width) {}
-
-    std::array<std::shared_ptr<Player<char>>, 2> setup_players() override {
-        std::array<std::shared_ptr<Player<char>>, 2> players;
-        const char symbols[2] = { 'X', 'O' };
-
-        for (int i = 0; i < 2; ++i) {
-            std::string label = "Player " + std::to_string(i + 1) + " (" + symbols[i] + ")";
-            std::string name = prompt_player_name(label);
-            PlayerType type = prompt_player_type(name);
-
-            if (type == PlayerType::HUMAN)
-                players[i] = std::make_shared<Player<char>>(name, symbols[i], PlayerType::HUMAN);
-            else if (type == PlayerType::RANDOM)
-                players[i] = std::make_shared<RandomPlayer<char>>(name, symbols[i]);
-            else
-                players[i] = make_ai(name, symbols[i]);
-        }
-        return players;
-    }
-};
-#include <algorithm>
-#include <climits>
-
-class FiveBoard : public Board<char> {
+class FivebyFive_Tic_Tac_Toe : public Board<char> {
 public:
     static constexpr int N = 5;
     static constexpr int MAX_MOVES = 24;
 
-    FiveBoard() : Board<char>(N, N, ' ') {}
+    FivebyFive_Tic_Tac_Toe() : Board<char>(N, N, ' ') {}
 
     static char other(char s) { return s == 'X' ? 'O' : 'X'; }
 
@@ -56,7 +25,7 @@ public:
     bool update_board(const Move<char>& m) override {
         int x = m.get_x(), y = m.get_y();
         char s = m.get_symbol();
-        if (finished() || !in_bounds(x, y) || board[x][y] != ' ') return false;
+        if (finished()||  !in_bounds(x, y) || board[x][y] != ' ') return false;
         if (s != 'X' && s != 'O') return false;
         board[x][y] = s;
         ++n_moves;
@@ -98,7 +67,7 @@ public:
     }
 
     std::unique_ptr<Board<char>> clone() const override {
-        return std::make_unique<FiveBoard>(*this);
+        return std::make_unique<FivebyFive_Tic_Tac_Toe>(*this);
     }
 
     std::vector<Move<char>> get_valid_moves(char symbol) const override {
@@ -119,20 +88,20 @@ public:
         : Player<char>(name, symbol, PlayerType::AI) {}
 
     std::optional<Move<char>> choose_move() override {
-        auto* b = static_cast<const FiveBoard*>(get_board_ptr());
+        auto* b = static_cast<const FivebyFive_Tic_Tac_Toe*>(get_board_ptr());
         if (!b) return std::nullopt;
 
         auto moves = b->get_valid_moves(symbol);
         if (moves.empty()) return std::nullopt;
 
-        char me = symbol, opp = FiveBoard::other(me);
+        char me = symbol, opp = FivebyFive_Tic_Tac_Toe::other(me);
         int bestScore = INT_MIN;
         std::vector<Move<char>> best;
 
         for (const auto& m : moves) {
             auto c1 = b->clone();
             c1->update_board(m);
-            auto* b1 = static_cast<FiveBoard*>(c1.get());
+            auto* b1 = static_cast<FivebyFive_Tic_Tac_Toe*>(c1.get());
 
             int worst = INT_MAX;
             auto replies = b1->get_valid_moves(opp);
@@ -142,7 +111,7 @@ public:
                 for (const auto& r : replies) {
                     auto c2 = b1->clone();
                     c2->update_board(r);
-                    auto* b2 = static_cast<FiveBoard*>(c2.get());
+                    auto* b2 = static_cast<FivebyFive_Tic_Tac_Toe*>(c2.get());
                     worst = std::min(worst, b2->count_sequences(me) - b2->count_sequences(opp));
                 }
             }
@@ -153,7 +122,6 @@ public:
         return best[dist(rng)];
     }
 };
-
 class FiveUI : public BaseUI {
 protected:
     std::shared_ptr<Player<char>> make_ai(const std::string& name, char symbol) override {

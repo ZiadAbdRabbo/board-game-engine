@@ -1,0 +1,29 @@
+{
+	"BUILD_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/ArcadeHubQt_autogen",
+	"CMAKE_BINARY_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena",
+	"CMAKE_SOURCE_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/ArcadeHubQt_autogen/include",
+	"INPUTS" : 
+	[
+		"C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/sounds/select.wav",
+		"C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/sounds/lose.wav",
+		"C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/sounds/move.wav",
+		"C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/sounds/draw.wav",
+		"C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/sounds/win.wav"
+	],
+	"LOCK_FILE" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/ArcadeHubQt_autogen.dir/AutoRcc_arcade_sounds_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "arcade_sounds" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_arcade_sounds.cpp",
+	"RCC_EXECUTABLE" : "C:/Qt/6.12.1/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/ArcadeHubQt_autogen.dir/AutoRcc_arcade_sounds_EWIEGA46WW_Used.txt",
+	"SOURCE" : "C:/Users/ok/CLionProjects/1/untitled32/Arcade Arena!/arena/arcade_sounds.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

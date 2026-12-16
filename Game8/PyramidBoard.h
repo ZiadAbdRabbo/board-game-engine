@@ -1,5 +1,5 @@
 #pragma once
-#include "BoardGame_Framework.h"
+#include "../SUSBoard/BoardGame_Framework.h"
 #include <vector>
 #include <memory>
 #include <optional>
